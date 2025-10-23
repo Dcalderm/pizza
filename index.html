@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receta de Pizza Casera / Homemade Pizza Recipe</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff8f0;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+
+    header {
+      background-color: #e63946;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    ul, ol {
+      margin: 20px;
+    }
+
+    .ingredientes, .pasos {
+      padding: 15px;
+      border-radius: 5px;
+    }
+
+    .ingredientes {
+      background-color: #f1faee;
+      border-left: 5px solid #457b9d;
+    }
+
+    .pasos {
+      background-color: #fdfcdc;
+      border-left: 5px solid #ffb703;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #1d3557;
+      color: white;
+      padding: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      background-color: #457b9d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto 20px auto;
+    }
+
+    button:hover {
+      background-color: #1d3557;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="titulo">🍕 Receta de Pizza Casera</h1>
+  </header>
+
+  <main>
+    <button onclick="cambiarIdioma()" id="botonIdioma">Switch to English 🇬🇧</button>
+
+    <section class="ingredientes">
+      <h2 id="tituloIngredientes">Ingredientes</h2>
+      <ul id="listaIngredientes">
+        <li>500 g de harina de trigo</li>
+        <li>1 cucharadita de sal</li>
+        <li>1 cucharadita de azúcar</li>
+        <li>7 g de levadura seca</li>
+        <li>325 ml de agua tibia</li>
+        <li>2 cucharadas de aceite de oliva</li>
+        <li>200 g de salsa de tomate</li>
+        <li>250 g de queso mozzarella</li>
+        <li>Ingredientes al gusto (jamón, champiñones, aceitunas, etc.)</li>
+      </ul>
+    </section>
+
+    <section class="pasos">
+      <h2 id="tituloPasos">Pasos para Prepararla</h2>
+      <ol id="listaPasos">
+        <li>Mezcla la harina, sal, azúcar y levadura en un recipiente grande.</li>
+        <li>Agrega el agua tibia y el aceite de oliva. Amasa durante unos 10 minutos.</li>
+        <li>Cubre la masa con un paño húmedo y deja reposar 1 hora hasta que duplique su tamaño.</li>
+        <li>Precalienta el horno a 220°C.</li>
+        <li>Extiende la masa con un rodillo sobre una superficie enharinada.</li>
+        <li>Coloca la masa en una bandeja y añade la salsa de tomate.</li>
+        <li>Agrega la mozzarella y tus ingredientes favoritos.</li>
+        <li>Hornea durante 15-20 minutos o hasta que esté dorada y crujiente.</li>
+        <li>Deja enfriar un poco y ¡disfruta tu pizza casera!</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footerText">Hecho con ❤️ por un amante de la pizza</p>
+  </footer>
+
+  <script>
+    let idioma = "es";
+
+    const traducciones = {
+      en: {
+        titulo: "🍕 Homemade Pizza Recipe",
+        boton: "Cambiar a Español 🇪🇸",
+        ingredientes: "Ingredients",
+        pasos: "Steps to Prepare",
+        footer: "Made with ❤️ by a pizza lover",
+        listaIngredientes: [
+          "500 g of wheat flour",
+          "1 teaspoon of salt",
+          "1 teaspoon of sugar",
+          "7 g of dry yeast",
+          "325 ml of warm water",
+          "2 tablespoons of olive oil",
+          "200 g of tomato sauce",
+          "250 g of mozzarella cheese",
+          "Toppings to taste (ham, mushrooms, olives, etc.)"
+        ],
+        listaPasos: [
+          "Mix flour, salt, sugar and yeast in a large bowl.",
+          "Add warm water and olive oil. Knead for about 10 minutes.",
+          "Cover the dough with a damp cloth and let it rest for 1 hour until it doubles in size.",
+          "Preheat the oven to 220°C (430°F).",
+          "Roll out the dough on a floured surface.",
+          "Place the dough on a baking tray and spread the tomato sauce.",
+          "Add mozzarella and your favorite toppings.",
+          "Bake for 15–20 minutes or until golden and crispy.",
+          "Let cool slightly and enjoy your homemade pizza!"
+        ]
+      },
+      es: {
+        titulo: "🍕 Receta de Pizza Casera",
+        boton: "Switch to English 🇬🇧",
+        ingredientes: "Ingredientes",
+        pasos: "Pasos para Prepararla",
+        footer: "Hecho con ❤️ por un amante de la pizza",
+        listaIngredientes: [
+          "500 g de harina de trigo",
+          "1 cucharadita de sal",
+          "1 cucharadita de azúcar",
+          "7 g de levadura seca",
+          "325 ml de agua tibia",
+          "2 cucharadas de aceite de oliva",
+          "200 g de salsa de tomate",
+          "250 g de queso mozzarella",
+          "Ingredientes al gusto (jamón, champiñones, aceitunas, etc.)"
+        ],
+        listaPasos: [
+          "Mezcla la harina, sal, azúcar y levadura en un recipiente grande.",
+          "Agrega el agua tibia y el aceite de oliva. Amasa durante unos 10 minutos.",
+          "Cubre la masa con un paño húmedo y deja reposar 1 hora hasta que duplique su tamaño.",
+          "Precalienta el horno a 220°C.",
+          "Extiende la masa con un rodillo sobre una superficie enharinada.",
+          "Coloca la masa en una bandeja y añade la salsa de tomate.",
+          "Agrega la mozzarella y tus ingredientes favoritos.",
+          "Hornea durante 15-20 minutos o hasta que esté dorada y crujiente.",
+          "Deja enfriar un poco y ¡disfruta tu pizza casera!"
+        ]
+      }
+    };
+
+    function cambiarIdioma() {
+      idioma = idioma === "es" ? "en" : "es";
+      const t = traducciones[idioma];
+
+      document.getElementById("titulo").textContent = t.titulo;
+      document.getElementById("botonIdioma").textContent = t.boton;
+      document.getElementById("tituloIngredientes").textContent = t.ingredientes;
+      document.getElementById("tituloPasos").textContent = t.pasos;
+      document.getElementById("footerText").textContent = t.footer;
+
+      document.getElementById("listaIngredientes").innerHTML = t.listaIngredientes.map(i => `<li>${i}</li>`).join("");
+      document.getElementById("listaPasos").innerHTML = t.listaPasos.map(p => `<li>${p}</li>`).join("");
+    }
+  </script>
+</body>
+</html>
